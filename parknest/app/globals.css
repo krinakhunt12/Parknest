@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f4f6f9; --surf: #ffffff; --ink: #14263a; --mute: #5b6b7c; --line: #dde3ea;
+  --blue: #1f5fbf; --bluet: #e6eefb; --onblue: #ffffff;
+  --ok: #17803d; --okt: #e3f4e9; --warn: #a15c00; --warnt: #fff1d6; --car: #9fb0c3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1a28; --surf: #16263a; --ink: #eaf0f7; --mute: #9bacbf; --line: #273a52;
+    --blue: #6ea3f5; --bluet: #1b3453; --onblue: #0e1a28;
+    --ok: #59d085; --okt: #163a27; --warn: #f5b700; --warnt: #3a2e0e; --car: #4a607a;
+  }
+}
+@layer base {
+  body { @apply bg-bg font-body text-base text-ink antialiased; }
+  :focus-visible { @apply outline outline-[3px] outline-offset-2 outline-blue; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue px-[18px] py-2.5 font-semibold text-onblue transition hover:opacity-90; }
+  .btn-alt { @apply bg-transparent text-ink ring-[1.5px] ring-inset ring-line hover:bg-surf; }
+  .btn-sign { @apply bg-sign text-[#14263a]; }
+  .card { @apply rounded-2xl border border-line bg-surf p-5; }
+  .pill { @apply rounded-full px-2.5 py-0.5 text-[13px] font-semibold; }
+}
