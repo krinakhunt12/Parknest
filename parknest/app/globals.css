@@ -3,25 +3,36 @@
 @tailwind utilities;
 
 :root {
-  --bg: #f4f6f9; --surf: #ffffff; --ink: #14263a; --mute: #5b6b7c; --line: #dde3ea;
-  --blue: #1f5fbf; --bluet: #e6eefb; --onblue: #ffffff;
-  --ok: #17803d; --okt: #e3f4e9; --warn: #a15c00; --warnt: #fff1d6; --car: #9fb0c3;
+  --bg: #f6faff; --surf: #ffffff; --ink: #10233f; --mute: #5f7390; --line: #dbe7f6;
+  --blue: #1f63d1; --bluet: #eaf2ff; --onblue: #ffffff;
+  --ok: #178a52; --okt: #e8f8ef; --warn: #b86a00; --warnt: #fff6dd; --car: #9fb0c3;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1a28; --surf: #16263a; --ink: #eaf0f7; --mute: #9bacbf; --line: #273a52;
-    --blue: #6ea3f5; --bluet: #1b3453; --onblue: #0e1a28;
-    --ok: #59d085; --okt: #163a27; --warn: #f5b700; --warnt: #3a2e0e; --car: #4a607a;
+    --bg: #0c1728; --surf: #13243b; --ink: #edf4ff; --mute: #9fb2cc; --line: #28415f;
+    --blue: #6ea8ff; --bluet: #18345a; --onblue: #08111f;
+    --ok: #5ed08d; --okt: #163a2a; --warn: #f5c04a; --warnt: #3a2f12; --car: #4a607a;
   }
 }
 @layer base {
-  body { @apply bg-bg font-body text-base text-ink antialiased; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg font-body text-base text-ink antialiased; background-image: radial-gradient(circle at top right, #dcebff 0, transparent 28%), radial-gradient(circle at left 20%, #eef5ff 0, transparent 22%); }
   :focus-visible { @apply outline outline-[3px] outline-offset-2 outline-blue; }
 }
 @layer components {
-  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue px-[18px] py-2.5 font-semibold text-onblue transition hover:opacity-90; }
-  .btn-alt { @apply bg-transparent text-ink ring-[1.5px] ring-inset ring-line hover:bg-surf; }
-  .btn-sign { @apply bg-sign text-[#14263a]; }
-  .card { @apply rounded-2xl border border-line bg-surf p-5; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue px-[18px] py-2.5 font-semibold text-onblue shadow-[0_10px_24px_rgba(31,99,209,.18)] transition duration-200 hover:-translate-y-0.5 hover:opacity-95; }
+  .btn-alt { @apply bg-white/80 text-ink shadow-none ring-[1.5px] ring-inset ring-line hover:bg-surf; }
+  .btn-sign { @apply bg-sign text-[#14263a] shadow-[0_10px_24px_rgba(245,183,0,.22)]; }
+  .card { @apply rounded-2xl border border-line bg-surf/95 p-5 shadow-[0_8px_30px_rgba(16,35,63,.04)] backdrop-blur; }
   .pill { @apply rounded-full px-2.5 py-0.5 text-[13px] font-semibold; }
+  .input { @apply h-11 w-full rounded-[10px] border border-line bg-white px-3 text-ink placeholder:text-[#8aa0b8] transition focus:border-blue; }
+  .glass { @apply border border-white/60 bg-white/75 backdrop-blur-md; }
+  .fade-up { animation: fadeUp .7s ease both; }
+  .fade-delay-1 { animation-delay: .1s; }
+  .fade-delay-2 { animation-delay: .2s; }
+  .fade-delay-3 { animation-delay: .3s; }
+  .floaty { animation: floaty 6s ease-in-out infinite; }
 }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floaty { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
