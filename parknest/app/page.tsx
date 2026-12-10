@@ -1,23 +1,30 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Logo from "@/components/Logo";
 import HeroMap from "@/components/HeroMap";
 import Faq from "@/components/Faq";
 import EarningsCalculator from "@/components/EarningsCalculator";
+import LiveSlots from "@/components/LiveSlots";
 import { features, listings } from "@/lib/data";
 
 const steps = [
-  ["1", "Search on the map", "Filter by car or bike, covered or open, and 24/7 or night-only."],
-  ["2", "Book and pay", "Choose hourly, daily or monthly. Payment is held safely until your booking ends."],
-  ["3", "Show your code at the gate", "The guard checks your QR code or OTP against the vehicle number you registered."],
+  ["1", "Search on the map", "Filter by car or bike, covered or open, and 24/7 or night-only. See real distance and price before you book."],
+  ["2", "Book and pay", "Choose hourly, daily or monthly. Payment is held safely until your booking ends, with a clear price breakdown."],
+  ["3", "Show your code at the gate", "The guard checks your QR code or OTP against the vehicle number you registered. Entry and exit are logged."],
 ];
 const trust = [
-  ["Committee approval", "Listings go live only after the society secretary approves them."],
-  ["ID and vehicle checks", "Every driver verifies their ID and registers a vehicle in advance."],
-  ["Ratings both ways", "Owners and drivers review each other after every booking."],
+  ["Committee approval", "Listings go live only after the society secretary approves them, so only real resident slots appear."],
+  ["ID and vehicle checks", "Every driver verifies their ID and registers a vehicle in advance. Gate checks match the vehicle number."],
+  ["Ratings both ways", "Owners and drivers review each other after every booking. Repeat issues can be blocked by the society."],
+];
+const stats = [
+  ["10 min", "to list a slot"],
+  ["10%", "owner commission only"],
+  ["â‚¹15", "flat driver service fee"],
+  ["24/7", "booking & gate support"],
 ];
 const field = "h-11 w-full rounded-[10px] border border-line bg-bg px-3";
 const label = "mb-0.5 ml-1 block text-xs text-mute";
-const h2 = "mb-2.5 font-head text-[clamp(26px,3.6vw,38px)] font-bold";
+const h2 = "mb-2.5 font-head text-[clamp(26px,3.6vw,40px)] font-extrabold tracking-tight";
 
 export default function Home() {
   return (
@@ -68,29 +75,34 @@ export default function Home() {
             </form>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/70">
               {["Society-approved slots", "QR or OTP at the gate", "Pay by UPI or card"].map((t) => (
-                <span key={t} className="flex items-center gap-2"><span aria-hidden className="text-sign">✓</span>{t}</span>
+                <span key={t} className="flex items-center gap-2"><span aria-hidden className="text-sign">âœ“</span>{t}</span>
               ))}
-              <a href="#earn" className="font-semibold text-sign hover:underline">Own a slot? See what it earns →</a>
+              <a href="#earn" className="font-semibold text-sign hover:underline">Own a slot? See what it earns â†’</a>
             </div>
           </div>
           <HeroMap />
         </div>
+        <div className="border-t border-white/10 bg-[#0f1d30]">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-5 py-5 text-white sm:grid-cols-4">
+            {stats.map(([v, l]) => (
+              <div key={l}><div className="font-head text-2xl font-extrabold text-sign">{v}</div><div className="text-sm text-white/70">{l}</div></div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section id="find" className="mx-auto max-w-6xl px-5 py-14">
-        <h2 className={h2}>Slots available near you</h2>
-        <p className="mb-7 max-w-[56ch] text-mute">Every listing is approved by its society and shows hours, cover and price before you book.</p>
-        <div className="grid gap-4 md:grid-cols-3">
-          {listings.map((l) => (
-            <div key={l.title} className="card">
-              <div className="flex items-center justify-between gap-3">
-                <div><h3 className="font-head text-lg font-bold">{l.title}</h3><div className="text-sm text-mute">{l.meta}</div></div>
-                <div className="text-right"><span className="font-head text-xl font-bold">{l.price}</span><div className="text-sm text-mute">{l.unit}</div></div>
-              </div>
-              <Link href="/" className="btn btn-alt mt-4 w-full">Book this slot</Link>
-            </div>
-          ))}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className={h2}>Slots available near you</h2>
+            <p className="max-w-[60ch] text-mute">Live listings from the ParkNest API when available. Every slot shows vehicle type, cover, distance and price before you book.</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-surf px-4 py-3 text-sm">
+            <div className="font-semibold text-ink">Search snapshot</div>
+            <div className="text-mute">Satellite, Ahmedabad Â· Car Â· Monthly</div>
+          </div>
         </div>
+        <LiveSlots fallback={listings} />
       </section>
 
       <section id="how" className="mx-auto max-w-6xl px-5 py-14">
@@ -149,8 +161,9 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-line py-8 text-sm text-mute">
-        <div className="mx-auto max-w-6xl px-5">© 2026 ParkNest. Currently piloting in one neighbourhood.</div>
+        <div className="mx-auto max-w-6xl px-5">Â© 2026 ParkNest. Currently piloting in one neighbourhood.</div>
       </footer>
     </>
   );
 }
+
