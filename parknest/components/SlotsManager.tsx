@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useState } from "react";
 import { api, token, type SlotDto, type SocietyDto } from "@/lib/api";
 
