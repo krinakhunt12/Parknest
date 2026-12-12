@@ -10,8 +10,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "ParkNest – Rent a parking slot in your neighbourhood",
-  description: "Book empty parking slots from verified societies and flat owners.",
+  title: "ParkNest — Rent a parking slot in your neighbourhood",
+  description: "Book verified society parking by the hour, day or month. Owners list empty slots and earn safely with gate-verified entry.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 

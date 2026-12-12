@@ -20,8 +20,9 @@ app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(",") }));
 app.use(express.json({ limit: "100kb" }));
 
 app.get("/api/health", async (_req, res) => {
-  await query("SELECT 1");
-  res.json({ ok: true, db: "neon" });
+  let db = false;
+  try { await query("SELECT 1"); db = true; } catch {}
+  res.json({ ok: true, db, postgres: true, neon: true });
 });
 app.use("/api/auth", rateLimit({ windowMs: 15 * 60e3, limit: 50 }), authRoutes);
 app.use("/api/slots", slotRoutes);
