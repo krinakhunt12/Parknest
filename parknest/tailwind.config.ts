@@ -12,8 +12,9 @@ const config: Config = {
         ok: v("ok"), okt: v("okt"), warn: v("warn"), warnt: v("warnt"), car: v("car"),
       },
       fontFamily: {
-        head: ["var(--font-head)", "Trebuchet MS", "sans-serif"],
-        body: ["var(--font-body)", "Segoe UI", "Arial", "sans-serif"],
+        sans: ["var(--font-jakarta)", "Segoe UI", "Arial", "sans-serif"],
+        head: ["var(--font-jakarta)", "Segoe UI", "Arial", "sans-serif"],
+        body: ["var(--font-jakarta)", "Segoe UI", "Arial", "sans-serif"],
       },
     },
   },

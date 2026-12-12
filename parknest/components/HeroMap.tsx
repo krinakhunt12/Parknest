@@ -23,7 +23,7 @@ export default function HeroMap() {
           <g key={a.p + a.x} transform={`translate(${a.x} ${a.y})`}>
             <rect x="-34" y="-34" width="68" height="26" rx="13" fill="#fff" />
             <path d="M-5 -9L0 0L5 -9Z" fill="#fff" />
-            <text y="-16" textAnchor="middle" fontSize="12" fontWeight="700" fill="#14263a">{a.p}</text>
+            <text y="-16" textAnchor="middle" fontSize="12" fontWeight="600" fontFamily="var(--font-jakarta), sans-serif" fill="#14263a">{a.p}</text>
           </g>
         ))}
         <g transform={`translate(${hot.x} ${hot.y})`}>
@@ -31,7 +31,7 @@ export default function HeroMap() {
           <circle r="9" fill="#f5b700" stroke="#0b1726" strokeWidth="3" />
           <rect x="-40" y="-52" width="80" height="30" rx="15" fill="#f5b700" />
           <path d="M-6 -23L0 -13L6 -23Z" fill="#f5b700" />
-          <text y="-32" textAnchor="middle" fontSize="14" fontWeight="800" fill="#14263a">{hot.p}</text>
+          <text y="-32" textAnchor="middle" fontSize="13.5" fontWeight="600" fontFamily="var(--font-jakarta), sans-serif" fill="#14263a">{hot.p}</text>
         </g>
       </svg>
 
@@ -40,12 +40,12 @@ export default function HeroMap() {
       </div>
 
       <div className="absolute -bottom-8 -left-2 w-[236px] -rotate-3 rounded-2xl bg-white p-4 text-[#14263a] shadow-2xl sm:-left-8">
-        <div className="flex items-center justify-between text-[11px] font-bold tracking-widest text-[#5b6b7c]">ENTRY PASS <span className="rounded bg-[#e3f4e9] px-1.5 py-0.5 text-[#17803d]">CONFIRMED</span></div>
-        <div className="mt-1 font-head text-lg font-bold">GJ01 AB 4421</div>
+        <div className="flex items-center justify-between text-[11px] font-semibold tracking-widest text-[#5b6b7c]">ENTRY PASS <span className="rounded bg-[#e3f4e9] px-1.5 py-0.5 text-[#17803d]">CONFIRMED</span></div>
+        <div className="mt-1 font-head text-lg font-semibold tracking-[-0.01em]">GJ01 AB 4421</div>
         <div className="text-xs text-[#5b6b7c]">Slot B-12 · Today 9:00 – 18:00</div>
         <div className="my-3 border-t-2 border-dashed border-[#dde3ea]" />
         <div className="flex items-center justify-between">
-          <div><div className="text-[11px] text-[#5b6b7c]">Gate OTP</div><div className="font-head text-2xl font-bold tracking-[.2em]">4821</div></div>
+          <div><div className="text-[11px] text-[#5b6b7c]">Gate OTP</div><div className="font-head text-2xl font-semibold tracking-[.18em] tabular-nums">4821</div></div>
           <div aria-hidden className="grid h-14 w-14 grid-cols-7 gap-px rounded bg-white p-0.5 ring-1 ring-[#dde3ea]">
             {qr.map((on, i) => <span key={i} className={on ? "bg-[#14263a]" : ""} />)}
           </div>

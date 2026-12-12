@@ -1,38 +1,65 @@
 import { Router } from "express";
 import { z } from "zod";
-import { Slot, Society, User } from "../models.js";
+import { mapSlot, query, withTx } from "../db.js";
 import { auth, validate } from "../middleware.js";
 
 const r = Router();
 
-r.get("/", async (_req, res) => res.json(await Society.find().select("name address city").sort("name")));
+r.get("/", async (_req, res) => {
+  const { rows } = await query(`SELECT id AS _id, id, name, address, city FROM societies ORDER BY name ASC`);
+  res.json(rows);
+});
 
-r.post("/", auth("society_admin", "admin"), validate(z.object({ name: z.string().min(2), address: z.string().optional(), city: z.string().optional() })), async (req, res) => {
-  const society = await Society.create({ ...req.data, admins: [req.user.id] });
-  await User.updateOne({ _id: req.user.id }, { society: society._id });
-  res.status(201).json(society);
+r.post("/", auth("society_admin", "admin"), validate(z.object({
+  name: z.string().min(2),
+  address: z.string().optional(),
+  city: z.string().optional(),
+})), async (req, res) => {
+  const society = await withTx(async (client) => {
+    const { rows } = await client.query(
+      `INSERT INTO societies (name, address, city) VALUES ($1, $2, $3) RETURNING *`,
+      [req.data.name.trim(), req.data.address ?? null, req.data.city ?? null],
+    );
+    await client.query(`UPDATE users SET society_id = $1 WHERE id = $2`, [rows[0].id, req.user.id]);
+    return rows[0];
+  });
+  res.status(201).json({ _id: society.id, ...society });
 });
 
 // The committee only manages its own society.
 async function ownSociety(req, res, next) {
-  const me = await User.findById(req.user.id);
-  req.societyId = req.user.role === "admin" ? req.params.id : me.society?.toString();
+  const { rows } = await query(`SELECT society_id FROM users WHERE id = $1`, [req.user.id]);
+  req.societyId = req.user.role === "admin" ? req.params.id : rows[0]?.society_id;
   if (req.societyId !== req.params.id) return res.status(403).json({ error: "Not your society" });
   next();
 }
 
 r.get("/:id/slots", auth("society_admin", "admin"), ownSociety, async (req, res) => {
-  const status = req.query.status || "pending";
-  res.json(await Slot.find({ society: req.params.id, status }).populate("owner", "name phone").sort("createdAt"));
+  const status = String(req.query.status || "pending");
+  const { rows } = await query(
+    `SELECT s.*, u.name AS owner_name, u.phone AS owner_phone
+     FROM slots s
+     JOIN users u ON u.id = s.owner_id
+     WHERE s.society_id = $1 AND s.status = $2
+     ORDER BY s.created_at ASC`,
+    [req.params.id, status],
+  );
+  res.json(rows.map((row) => ({ ...mapSlot(row), owner: { _id: row.owner_id, name: row.owner_name, phone: row.owner_phone } })));
 });
 
-r.patch("/:id/slots/:slotId/review", auth("society_admin", "admin"), ownSociety, validate(z.object({ decision: z.enum(["approve", "reject"]), note: z.string().max(300).optional() })), async (req, res) => {
-  const slot = await Slot.findOne({ _id: req.params.slotId, society: req.params.id });
-  if (!slot) return res.status(404).json({ error: "Slot not found" });
-  slot.status = req.data.decision === "approve" ? "approved" : "rejected";
-  slot.reviewNote = req.data.note;
-  await slot.save();
-  res.json(slot);
+r.patch("/:id/slots/:slotId/review", auth("society_admin", "admin"), ownSociety, validate(z.object({
+  decision: z.enum(["approve", "reject"]),
+  note: z.string().max(300).optional(),
+})), async (req, res) => {
+  const status = req.data.decision === "approve" ? "approved" : "rejected";
+  const { rows } = await query(
+    `UPDATE slots SET status = $1, review_note = $2
+     WHERE id = $3 AND society_id = $4
+     RETURNING *`,
+    [status, req.data.note ?? null, req.params.slotId, req.params.id],
+  );
+  if (!rows[0]) return res.status(404).json({ error: "Slot not found" });
+  res.json(mapSlot(rows[0]));
 });
 
 export default r;

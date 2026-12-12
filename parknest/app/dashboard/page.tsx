@@ -4,7 +4,7 @@ import SlotList from "@/components/SlotList";
 import { bookings, slots, stats, tones } from "@/lib/data";
 
 const panel = "card scroll-mt-4 min-w-0 p-[18px]";
-const h3 = "mb-3 flex items-center justify-between font-head text-lg font-bold";
+const h3 = "mb-3 flex items-center justify-between font-head text-lg font-semibold";
 const td = "px-2.5 py-3";
 
 export default function Dashboard() {
@@ -12,7 +12,7 @@ export default function Dashboard() {
     <>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-head text-2xl font-bold md:text-3xl">Good morning, Krina</h1>
+          <h1 className="font-head text-2xl font-semibold md:text-3xl">Good morning, Krina</h1>
           <p className="text-mute">Here&rsquo;s how your slots are doing this week.</p>
         </div>
         <Link href="/" className="btn btn-alt">View site</Link>
@@ -22,7 +22,7 @@ export default function Dashboard() {
         {stats.map((s) => (
           <div key={s.label} className="card p-4">
             <small className="text-mute">{s.label}</small>
-            <b className="mt-1 block font-head text-[26px] font-bold">{s.value}</b>
+            <b className="mt-1 block font-head text-[26px] font-semibold tabular-nums">{s.value}</b>
             <span className="text-[13px] text-ok">{s.note}</span>
           </div>
         ))}

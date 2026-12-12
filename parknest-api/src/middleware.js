@@ -18,8 +18,8 @@ export const validate = (schema, where = "body") => (req, _res, next) => { req.d
 
 export function errorHandler(err, _req, res, _next) {
   if (err instanceof ZodError) return res.status(400).json({ error: "Validation failed", issues: err.issues.map((i) => ({ path: i.path.join("."), message: i.message })) });
-  if (err.code === 11000) return res.status(409).json({ error: "Already exists" });
-  if (err.name === "CastError") return res.status(400).json({ error: "Invalid id" });
+  if (err.code === "23505") return res.status(409).json({ error: "Already exists" });
+  if (err.code === "22P02") return res.status(400).json({ error: "Invalid id" });
   console.error(err);
   res.status(500).json({ error: "Server error" });
 }

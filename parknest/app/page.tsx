@@ -17,7 +17,7 @@ const trust = [
 ];
 const field = "h-11 w-full rounded-[10px] border border-line bg-bg px-3";
 const label = "mb-0.5 ml-1 block text-xs text-mute";
-const h2 = "mb-2.5 font-head text-[clamp(26px,3.6vw,38px)] font-bold";
+const h2 = "mb-2.5 font-head text-[clamp(26px,3.6vw,38px)] font-semibold tracking-[-0.025em]";
 
 export default function Home() {
   return (
@@ -45,7 +45,7 @@ export default function Home() {
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm ring-1 ring-white/15">
               <span className="h-2 w-2 rounded-full bg-sign" /> Now piloting in Ahmedabad
             </span>
-            <h1 className="mt-5 font-head text-[clamp(34px,5.6vw,60px)] font-bold leading-[1.05] tracking-tight">
+            <h1 className="mt-5 font-head text-[clamp(34px,5.6vw,58px)] font-semibold leading-[1.08] tracking-[-0.03em]">
               Somewhere nearby, a parking slot is <span className="text-sign underline decoration-sign/40 decoration-4 underline-offset-[6px]">sitting empty.</span>
             </h1>
             <p className="mb-7 mt-5 max-w-[48ch] text-lg text-white/75">
@@ -84,8 +84,8 @@ export default function Home() {
           {listings.map((l) => (
             <div key={l.title} className="card">
               <div className="flex items-center justify-between gap-3">
-                <div><h3 className="font-head text-lg font-bold">{l.title}</h3><div className="text-sm text-mute">{l.meta}</div></div>
-                <div className="text-right"><span className="font-head text-xl font-bold">{l.price}</span><div className="text-sm text-mute">{l.unit}</div></div>
+                <div><h3 className="font-head text-lg font-semibold">{l.title}</h3><div className="text-sm text-mute">{l.meta}</div></div>
+                <div className="text-right"><span className="font-head text-xl font-semibold tabular-nums">{l.price}</span><div className="text-sm text-mute">{l.unit}</div></div>
               </div>
               <Link href="/" className="btn btn-alt mt-4 w-full">Book this slot</Link>
             </div>
@@ -99,8 +99,8 @@ export default function Home() {
         <div className="grid gap-4 md:grid-cols-3">
           {steps.map(([n, t, d]) => (
             <div key={n} className="card">
-              <div className="mb-3.5 grid h-10 w-10 place-items-center rounded-xl bg-bluet font-bold text-blue">{n}</div>
-              <h3 className="mb-1.5 font-head text-lg font-bold">{t}</h3><p className="text-mute">{d}</p>
+              <div className="mb-3.5 grid h-10 w-10 place-items-center rounded-xl bg-bluet font-semibold tabular-nums text-blue">{n}</div>
+              <h3 className="mb-1.5 font-head text-lg font-semibold">{t}</h3><p className="text-mute">{d}</p>
             </div>
           ))}
         </div>
@@ -111,7 +111,7 @@ export default function Home() {
         <p className="mb-7 max-w-[56ch] text-mute">Outsiders entering a society is the main worry, so we start there.</p>
         <div className="grid gap-4 md:grid-cols-3">
           {trust.map(([t, d]) => (
-            <div key={t} className="card"><h3 className="mb-1.5 font-head text-lg font-bold">{t}</h3><p className="text-mute">{d}</p></div>
+            <div key={t} className="card"><h3 className="mb-1.5 font-head text-lg font-semibold">{t}</h3><p className="text-mute">{d}</p></div>
           ))}
         </div>
       </section>
@@ -121,7 +121,7 @@ export default function Home() {
         <p className="mb-7 max-w-[56ch] text-mute">One platform for drivers, owners and society committees.</p>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(([t, d]) => (
-            <div key={t} className="card"><h3 className="mb-1.5 font-head text-lg font-bold">{t}</h3><p className="text-mute">{d}</p></div>
+            <div key={t} className="card"><h3 className="mb-1.5 font-head text-lg font-semibold">{t}</h3><p className="text-mute">{d}</p></div>
           ))}
         </div>
       </section>
@@ -141,7 +141,7 @@ export default function Home() {
       <section id="owners" className="mx-auto max-w-6xl px-5 py-14">
         <div className="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-ink p-6 text-bg sm:p-9">
           <div>
-            <h2 className="font-head text-[clamp(26px,3.6vw,38px)] font-bold">Have an empty slot?</h2>
+            <h2 className="font-head text-[clamp(26px,3.6vw,38px)] font-semibold tracking-[-0.025em]">Have an empty slot?</h2>
             <p className="mt-1.5 opacity-80">List it in two minutes. You set the price and hours. We pay you after each booking.</p>
           </div>
           <Link href="/dashboard" className="btn btn-sign">List your slot</Link>

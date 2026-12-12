@@ -8,7 +8,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="px-2 pb-4"><Logo /></div>
         <DashNav variant="side" />
         <div className="mt-auto flex items-center gap-2.5 border-t border-line p-2.5">
-          <div className="grid h-9 w-9 flex-none place-items-center rounded-full bg-sign font-bold text-[#14263a]">K</div>
+          <div className="grid h-9 w-9 flex-none place-items-center rounded-full bg-sign font-semibold text-[#14263a]">K</div>
           <div><b>Krina Shah</b><div className="text-[13px] text-mute">Owner · Shivranjani Heights</div></div>
         </div>
       </aside>

@@ -15,13 +15,18 @@
   }
 }
 @layer base {
-  body { @apply bg-bg font-body text-base text-ink antialiased; }
+  body {
+    @apply bg-bg font-body text-[15px] font-normal leading-relaxed text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3, h4 { @apply font-head font-semibold tracking-[-0.02em]; }
+  b, strong { @apply font-semibold; }
   :focus-visible { @apply outline outline-[3px] outline-offset-2 outline-blue; }
 }
 @layer components {
-  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue px-[18px] py-2.5 font-semibold text-onblue transition hover:opacity-90; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue px-[18px] py-2.5 font-medium tracking-[-0.01em] text-onblue transition hover:opacity-90; }
   .btn-alt { @apply bg-transparent text-ink ring-[1.5px] ring-inset ring-line hover:bg-surf; }
   .btn-sign { @apply bg-sign text-[#14263a]; }
   .card { @apply rounded-2xl border border-line bg-surf p-5; }
-  .pill { @apply rounded-full px-2.5 py-0.5 text-[13px] font-semibold; }
+  .pill { @apply rounded-full px-2.5 py-0.5 text-[13px] font-medium tracking-[0.01em]; }
 }

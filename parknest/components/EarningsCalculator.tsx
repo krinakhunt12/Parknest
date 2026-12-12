@@ -31,7 +31,7 @@ export default function EarningsCalculator() {
       </div>
       <div className="rounded-2xl bg-bluet p-5" aria-live="polite">
         <div className="text-sm text-mute">You could earn each month</div>
-        <div className="font-head text-4xl font-bold text-blue">{inr(net)}</div>
+        <div className="font-head text-4xl font-semibold tabular-nums text-blue">{inr(net)}</div>
         <dl className="mt-4 space-y-1.5 text-sm">
           <div className="flex justify-between"><dt className="text-mute">Booking value</dt><dd>{inr(gross)}</dd></div>
           <div className="flex justify-between"><dt className="text-mute">ParkNest commission (10%)</dt><dd>− {inr(gross * 0.1)}</dd></div>

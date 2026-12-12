@@ -33,7 +33,7 @@ export default function SlotsManager() {
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
       <section className="card min-w-0 p-[18px]">
-        <h2 className="mb-3 font-head text-lg font-bold">Your slots ({slots.length})</h2>
+        <h2 className="mb-3 font-head text-lg font-semibold">Your slots ({slots.length})</h2>
         {slots.map((s) => (
           <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-line py-3 first:border-t-0">
             <div>
@@ -54,7 +54,7 @@ export default function SlotsManager() {
       </section>
 
       <form onSubmit={add} className="card h-fit space-y-3.5 p-[18px]" noValidate>
-        <h2 className="font-head text-lg font-bold">Add a slot</h2>
+        <h2 className="font-head text-lg font-semibold">Add a slot</h2>
         <div><label htmlFor="name" className={lab}>Slot name or number</label><input id="name" name="name" className={field} placeholder="B-14" /></div>
         <div className="grid grid-cols-2 gap-3">
           <div><label htmlFor="vehicle" className={lab}>Vehicle</label><select id="vehicle" name="vehicle" className={field}><option>Car</option><option>Bike</option></select></div>
