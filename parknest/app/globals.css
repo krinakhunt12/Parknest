@@ -29,7 +29,7 @@
   .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue px-[18px] py-2.5 font-medium tracking-[-0.01em] text-onblue shadow-[0_10px_24px_rgba(31,99,209,.18)] transition duration-200 hover:-translate-y-0.5 hover:opacity-95; }
   .btn-alt { @apply bg-white/80 text-ink shadow-none ring-[1.5px] ring-inset ring-line hover:bg-surf; }
   .btn-sign { @apply bg-sign text-[#14263a] shadow-[0_10px_24px_rgba(245,183,0,.22)]; }
-  .card { @apply rounded-2xl border border-line bg-surf/95 p-5 shadow-[0_8px_30px_rgba(16,35,63,.04)] backdrop-blur; }
+  .card { @apply rounded-2xl border border-line bg-surf p-5 shadow-[0_8px_30px_rgba(16,35,63,.04)] backdrop-blur; }
   .pill { @apply rounded-full px-2.5 py-0.5 text-[13px] font-medium tracking-[0.01em]; }
   .input { @apply h-11 w-full rounded-[10px] border border-line bg-white px-3 text-ink placeholder:text-[#8aa0b8] transition focus:border-blue; }
   .glass { @apply border border-white/60 bg-white/75 backdrop-blur-md; }

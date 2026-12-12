@@ -39,7 +39,7 @@ export default function BookingsTable() {
                 {["Vehicle","Slot","Start","End","Amount","Status"].map((h) => <th key={h} className="px-2.5 py-2 font-medium">{h}</th>)}
               </tr></thead>
               <tbody>{filtered.map((b) => (
-                <tr key={b._id} className="border-b border-line last:border-0 hover:bg-bg/60">
+                <tr key={b._id} className="border-b border-line last:border-0 hover:bg-bg">
                   <td className="px-2.5 py-3 font-medium">{b.vehicleNumber}</td>
                   <td className="px-2.5 py-3">{typeof b.slot==="object"?b.slot?.label:"—"}</td>
                   <td className="px-2.5 py-3 text-sm text-mute">{new Date(b.start).toLocaleString()}</td>

@@ -16,7 +16,7 @@ export default function DashNav({ variant }: { variant: "side" | "bottom" }) {
 
   if (variant === "bottom") {
     return (
-      <nav aria-label="Dashboard" className="fixed inset-x-0 bottom-0 z-10 flex border-t border-line bg-surf/95 px-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] pt-1.5 backdrop-blur md:hidden">
+      <nav aria-label="Dashboard" className="fixed inset-x-0 bottom-0 z-10 flex border-t border-line bg-surf px-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] pt-1.5 backdrop-blur md:hidden">
         {items.map((n) => (
           <Link key={n.label} href={n.href} aria-current={isOn(n.href) ? "page" : undefined} className={`flex-1 rounded-xl py-1.5 text-center text-xs ${isOn(n.href) ? "bg-bluet font-semibold text-blue" : "text-mute"}`}>
             <span aria-hidden className="block text-lg">{n.icon}</span>
